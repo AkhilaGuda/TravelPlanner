@@ -1,0 +1,29 @@
+.profile-buttons-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+}
+
+.profile-buttons-paper {
+  background-color: #fff;
+  padding: 32px;
+  max-width: 400px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.profile-buttons-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-button {
+  width: fit-content;
+}

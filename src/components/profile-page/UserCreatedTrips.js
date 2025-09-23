@@ -4,7 +4,7 @@ import { useAuth } from "../../authentication/useAuth";
 import { Typography, Card, Box, Button } from "@mui/material";
 import { toast } from "react-toastify";
 import DeleteIcon from '@mui/icons-material/Delete';
-
+import './UserCreatedTrips.css';
 export default function UserCreatedTrips() {
     const [createdTrips, setCreatedTrips] = useState([]);
     const user = useAuth();
@@ -15,7 +15,6 @@ export default function UserCreatedTrips() {
             fetchCreatedTrips();
         }
         catch (error) {
-            console.log(error);
             toast.error("Try again");
         }
 
@@ -29,7 +28,6 @@ export default function UserCreatedTrips() {
             setCreatedTrips(userCreated);
         } catch (error) {
             toast.error("Error fetching created trips.");
-            console.error("Error fetching created trips:", error);
         }
     };
     useEffect(() => {
@@ -38,36 +36,28 @@ export default function UserCreatedTrips() {
 
     if (!user) return <p>Please log in to view your created trips.</p>;
 
-    return (
-        <Box sx={{
-               
-                py: 5,
-                px: 2}}>
-            {createdTrips.length!==0 && <h2>Created Itineraries</h2>}
+     return (
+        <Box className="created-trips-wrapper">
+            {createdTrips.length > 0 && (
+                <h2 className="created-trips-heading">Created Itineraries</h2>
+            )}
 
-
-
-            <Box sx={{
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "center",
-                gap: 4,
-            }}>
+            <Box className="created-trips-container">
                 {createdTrips.length === 0 ? (
-                    <Typography variant="h6" sx={{ color: "#fff" }}>
+                    <Typography variant="h6" className="empty-message">
                         No trips created yet.
-                    </Typography>) : (
+                    </Typography>
+                ) : (
                     createdTrips.map((trip, idx) => (
-                        <Card key={idx} sx={{p: 3,
-                            width: 450,
-                            backgroundColor: "#f0f0f0",
-                            boxShadow: 3}}>
+                        <Card key={idx} className="created-trip-card">
                             <Typography><strong>Destination:</strong> {trip.destination}</Typography>
                             <Typography><strong>Dates:</strong> {trip.dates[0]} to {trip.dates[1]}</Typography>
                             <Typography><strong>Description:</strong> {trip.description}</Typography>
                             <Typography><strong>Budget:</strong> ₹{trip.budget}</Typography>
                             <Typography><strong>Group Size:</strong> {trip.groupSize}</Typography>
-                            <Button type="submit" onClick={() => { handleDelete(trip) }} color="error" ><DeleteIcon sx={{color:"red"}}/></Button>
+                            <Button onClick={() => handleDelete(trip)} className="delete-button">
+                                <DeleteIcon className="delete-icon" />
+                            </Button>
                         </Card>
                     ))
                 )}

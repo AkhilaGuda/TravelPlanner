@@ -1,0 +1,41 @@
+.joined-trips-wrapper {
+  padding: 20px;
+  text-align: left;
+}
+
+.section-heading {
+  font-size: 28px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.joined-trips-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.joined-trip-card {
+  padding: 16px;
+  height: 30vh;
+  width: 30vw;
+  background-color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.exit-button {
+  padding: 0;
+  min-width: 0;
+}
+
+.exit-icon {
+  color: red;
+}
+
+.empty-message {
+  font-size: 18px;
+  color: #555;
+}

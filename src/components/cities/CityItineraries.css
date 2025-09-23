@@ -1,0 +1,16 @@
+.city-header {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.city-title {
+    font-size: 30px;
+    font-weight: bold;
+    padding-right: 15px;
+}
+
+.city-empty {
+    text-align: center;
+    margin-top: 2rem;
+}

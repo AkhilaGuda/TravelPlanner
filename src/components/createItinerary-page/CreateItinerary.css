@@ -1,0 +1,41 @@
+.create-heading {
+  font-size: 40px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.create-container {
+  display: flex;
+  justify-content: center;
+  min-height: 90vh;
+  padding: 20px;
+}
+
+.create-paper {
+  border: 1px solid #ccc;
+  padding: 30px;
+  width: 600px;
+  background-color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin: 50px auto;
+  border-radius: 8px;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.submit-button {
+  background-color: green !important;
+  color: #ffffff !important;
+}

@@ -1,0 +1,38 @@
+/* NavBar.css */
+
+.navbar-appbar {
+    background-color: #b2ca98ff !important;
+    color: black;
+}
+
+.navbar-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: inherit;
+}
+
+.navbar-left,
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar-link {
+    color: black !important;
+    text-transform: none;
+    font-weight: 500;
+}
+
+.navbar-icon {
+    color: black !important;
+}
+
+.light-icon {
+    color: orange !important;
+}
+
+.dark-icon {
+    color: black !important;
+}

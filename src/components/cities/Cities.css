@@ -1,0 +1,27 @@
+.cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  padding: 50px;
+}
+
+.city-card {
+  background-color: #b2ca98ff;
+  border-radius: 5px;
+  box-shadow: 1px 5px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.city-card:hover {
+  transform: scale(1.02);
+}
+
+.city-image {
+  height: 400px;
+  width: 300px;
+  object-fit: cover;
+  border-radius: 5px;
+}

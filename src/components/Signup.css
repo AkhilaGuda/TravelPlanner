@@ -1,0 +1,25 @@
+/* Signup.css */
+
+.signup-container {
+    display: flex;
+    justify-content: center;
+    min-height: 90vh;
+    align-items: center;
+    background-color: #f5f5f5;
+}
+
+.signup-paper {
+    padding: 2rem;
+    width: 400px;
+    margin: 50px auto;
+    border: 1px solid #ccc;
+}
+
+.signup-button {
+    background-color: green;
+    color: white;
+}
+
+.signup-button:hover {
+    background-color: darkgreen;
+}

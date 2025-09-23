@@ -300,6 +300,32 @@
       "description": "bollywood film city",
       "budget": "5000",
       "groupSize": "3"
+    },
+    {
+      "id": "8e00",
+      "userEmail": "srija@gmail.com",
+      "destination": "jaipur",
+      "days": "2",
+      "dates": [
+        "2025-10-01",
+        "2025-10-02"
+      ],
+      "description": "mahal, temples, desert",
+      "budget": "20000",
+      "groupSize": "5"
+    },
+    {
+      "id": "bfb9",
+      "userEmail": "srija@gmail.com",
+      "destination": "hyderabad",
+      "days": "2",
+      "dates": [
+        "2025-09-19",
+        "2025-09-20"
+      ],
+      "description": "biryani, hitech city, cyber gateway, temples",
+      "budget": "3000",
+      "groupSize": "3"
     }
   ],
   "user": [
@@ -340,8 +366,8 @@
       }
     },
     {
-      "id": "23a1",
-      "userEmail": "avinas@gmail.com",
+      "id": "c8c5",
+      "userEmail": "neha4@gmail.com",
       "itineraryId": "7d55",
       "item": {
         "id": "7d55",
@@ -357,26 +383,43 @@
       }
     },
     {
-      "id": "6034",
-      "userEmail": "bc@gmail.com",
-      "itineraryId": "9d79",
+      "id": "cf5f",
+      "userEmail": "sreeja@gmail.com",
+      "itineraryId": "7770",
       "item": {
-        "id": "9d79",
-        "userEmail": "bc@gmail.com",
-        "destination": "sikkim",
+        "id": "7770",
+        "userEmail": "ajay@gmail.com",
+        "destination": "Sikkim",
         "days": "4",
         "dates": [
-          "2025-09-01",
-          "2025-09-04"
+          "2025-11-26",
+          "2025-11-29"
         ],
-        "description": "Gurudongmar Lake, chakra centre, national park",
-        "budget": "10000",
+        "description": "movie",
+        "budget": "40000",
         "groupSize": "10"
       }
     },
     {
-      "id": "9360",
-      "userEmail": "bc@gmail.com",
+      "id": "f31e",
+      "userEmail": "srija@gmail.com",
+      "itineraryId": "7d55",
+      "item": {
+        "id": "7d55",
+        "destination": "goa",
+        "days": "2",
+        "dates": [
+          "2025-08-26",
+          "2025-08-27"
+        ],
+        "description": "Beaches, food",
+        "budget": "3000",
+        "groupSize": "5"
+      }
+    },
+    {
+      "id": "1c92",
+      "userEmail": "srija@gmail.com",
       "itineraryId": "0b47",
       "item": {
         "id": "0b47",
@@ -392,43 +435,8 @@
       }
     },
     {
-      "id": "419b",
-      "userEmail": "bc@gmail.com",
-      "itineraryId": "8259",
-      "item": {
-        "id": "8259",
-        "destination": "hyderabad",
-        "days": "10",
-        "dates": [
-          "2025-09-26",
-          "2025-09-06"
-        ],
-        "description": "charminar, golconda, IT park",
-        "budget": "2000",
-        "groupSize": "6"
-      }
-    },
-    {
-      "id": "36b1",
-      "userEmail": "akhila@gmail.com",
-      "itineraryId": null,
-      "item": {
-        "id": "e256",
-        "userEmail": "ravi@gmail.com",
-        "destination": "goa",
-        "days": "10",
-        "dates": [
-          "2025-09-01",
-          "2025-09-10"
-        ],
-        "description": "beaches, clubs",
-        "budget": "20000",
-        "groupSize": "10"
-      }
-    },
-    {
-      "id": "c135",
-      "userEmail": "vinay@gmail.com",
+      "id": "651a",
+      "userEmail": "neha6@gmail.com",
       "itineraryId": "7d55",
       "item": {
         "id": "7d55",
@@ -444,141 +452,38 @@
       }
     },
     {
-      "id": "bbaa",
-      "userEmail": "vinay@gmail.com",
-      "itineraryId": "8259",
+      "id": "d3c3",
+      "userEmail": "rasna@gmail.com",
+      "itineraryId": "7d55",
       "item": {
-        "id": "8259",
-        "destination": "hyderabad",
-        "days": "10",
+        "id": "7d55",
+        "destination": "goa",
+        "days": "2",
         "dates": [
-          "2025-09-26",
-          "2025-09-06"
+          "2025-08-26",
+          "2025-08-27"
         ],
-        "description": "charminar, golconda, IT park",
-        "budget": "2000",
-        "groupSize": "6"
+        "description": "Beaches, food",
+        "budget": "3000",
+        "groupSize": "5"
       }
     },
     {
-      "id": "dabc",
-      "userEmail": "vinay@gmail.com",
-      "itineraryId": "effb",
+      "id": "4553",
+      "userEmail": "ravi123@gmail.com",
+      "itineraryId": "c58c",
       "item": {
-        "id": "effb",
-        "userEmail": "akhila@gmail.com",
-        "destination": "hyderabad",
-        "days": "3",
+        "id": "c58c",
+        "userEmail": "rasna@gmail.com",
+        "destination": "jaipur",
+        "days": "5",
         "dates": [
-          "2025-08-28",
-          "2025-08-30"
+          "2025-09-10",
+          "2025-09-15"
         ],
-        "description": "restaurants, cafes",
-        "budget": "1500",
-        "groupSize": "2"
-      }
-    },
-    {
-      "id": "a8da",
-      "userEmail": "vinay@gmail.com",
-      "itineraryId": "581a",
-      "item": {
-        "id": "581a",
-        "userEmail": "vinay@gmail.com",
-        "destination": "bangalore",
-        "days": "1",
-        "dates": [
-          "2025-08-28",
-          "2025-08-28"
-        ],
-        "description": "mysore palace,temples",
-        "budget": "2000",
-        "groupSize": "2"
-      }
-    },
-    {
-      "id": "52e1",
-      "userEmail": "guda@gmail.com",
-      "itineraryId": "effb",
-      "item": {
-        "id": "effb",
-        "userEmail": "akhila@gmail.com",
-        "destination": "hyderabad",
-        "days": "3",
-        "dates": [
-          "2025-08-28",
-          "2025-08-30"
-        ],
-        "description": "restaurants, cafes",
-        "budget": "1500",
-        "groupSize": "2"
-      }
-    },
-    {
-      "id": "082c",
-      "userEmail": "avinas@gmail.com",
-      "itineraryId": "8259",
-      "item": {
-        "id": "8259",
-        "destination": "hyderabad",
-        "days": "10",
-        "dates": [
-          "2025-09-26",
-          "2025-09-06"
-        ],
-        "description": "charminar, golconda, IT park",
-        "budget": "2000",
-        "groupSize": "6"
-      }
-    },
-    {
-      "id": "8033",
-      "userEmail": "avinas@gmail.com",
-      "itineraryId": "9d79",
-      "item": {
-        "id": "9d79",
-        "userEmail": "bc@gmail.com",
-        "destination": "sikkim",
-        "days": "4",
-        "dates": [
-          "2025-09-01",
-          "2025-09-04"
-        ],
-        "description": "Gurudongmar Lake, chakra centre, national park",
-        "budget": "10000",
-        "groupSize": "10"
-      }
-    },
-    {
-      "id": "2cc8",
-      "itineraryId": "f5ce",
-      "item": {
-        "id": "f5ce",
-        "destination": "chennai",
-        "days": "10",
-        "dates": [
-          "2025-08-29",
-          "2025-08-31"
-        ],
-        "description": "beaches, food, temples",
-        "budget": "4000",
-        "groupSize": "4"
-      }
-    },
-    {
-      "id": "0700",
-      "itineraryId": "8259",
-      "item": {
-        "id": "8259",
-        "destination": "hyderabad",
-        "days": "10",
-        "dates": [
-          "2025-09-26",
-          "2025-09-06"
-        ],
-        "description": "charminar, golconda, IT park",
-        "budget": "2000",
-        "groupSize": "6"
+        "description": "Heritage buildings, culture",
+        "budget": "7000",
+        "groupSize": "8"
       }
     }
   ]
