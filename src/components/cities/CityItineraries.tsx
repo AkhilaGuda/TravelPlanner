@@ -5,11 +5,11 @@ import { Button, CircularProgress } from "@mui/material";
 import DisplayItineraries from "../display-itineraries/DisplayItineraries";
 import { useAuth } from "../../authentication/useAuth";
 import { toast } from "react-toastify";
-
+import type { Item } from "../display-itineraries/DisplayItineraries";
 export default function CityItineraries() {
-    const { city } = useParams();
-    const [itineraries, setItineraries] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const { city } = useParams<{city? : string}>();
+    const [itineraries, setItineraries] = useState<Item[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
     const user = useAuth();
     const navigate = useNavigate();
 
@@ -19,11 +19,13 @@ export default function CityItineraries() {
 
     const fetchCityItineraries = async () => {
         try {
-            const response = await axios.get(`http://localhost:5000/itineraries?destination=${city}`);
+            const response = await axios.get<Item []>(`http://localhost:5000/itineraries?destination=${city}`);
             setItineraries(response.data);
         } catch (error) {
+            if (error instanceof Error){
             console.error(error.message);
             toast.error("Unable to fetch itineraries, try again");
+            }
         } finally {
             setLoading(false);
         }
@@ -49,7 +51,7 @@ export default function CityItineraries() {
         <div>
             <div style={{ display: "flex", justifyContent: "center", padding: "20px" }}>
                 <div style={{ fontSize: "30px", fontWeight: "bold", paddingRight: "15px" }}>
-                    {city.toUpperCase()}
+                    {city? city.toUpperCase(): "No city is selected"}
                 </div>
                 <div>
                     <Button

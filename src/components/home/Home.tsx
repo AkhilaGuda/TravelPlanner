@@ -1,6 +1,6 @@
 import { Button, Paper, Box, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
-import './Home.css'; // Optional if moving styles to a CSS file
+import './Home.css';
 
 export default function Home() {
     return (

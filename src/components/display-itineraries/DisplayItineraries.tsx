@@ -1,5 +1,5 @@
 import {
-     Button, Card, Box,Typography, Dialog,
+    Button, Card, Box, Typography, Dialog,
     DialogTitle,
     DialogContent,
     DialogActions,
@@ -14,18 +14,37 @@ import { useAuth } from "../../authentication/useAuth";
 import axios from "axios";
 import GroupIcon from '@mui/icons-material/Groups3';
 import AddTaskIcon from '@mui/icons-material/AddTask';
+import type { Itinerary } from "../createItinerary-page/CreateItinerary";
+import type{ CreatedItinerary } from "../profile-page/UserCreatedTrips";
 
-
-export default function DisplayItineraries({ itineraries }) {
+export interface Item{
+    id:string,
+    userEmail: string,
+    destination: string,
+    days : number,
+    dates : string [] ,
+    description : string,
+    budget: number,
+    groupSize : number
+}
+interface DisplayItinerariesprop{
+    itineraries: Item[];
+}
+export interface NewEntry{
+    userEmail: string|null, 
+    itineraryId: string,
+    item:Item
+}
+export default function DisplayItineraries({itineraries }:DisplayItinerariesprop) {
     const navigate = useNavigate();
 
     // Format: [{ userEmail: "akhila@gmail.com", itineraryId: "1",item }, {}]
-    const [joinedList, setJoinedList] = useState([]);
-    const [joinedItineraryIds, setJoinedItineraryIds] = useState([]);
-    const [joinedPeople, setJoinedPeople] = useState([]);
-    const [selectedItemId, setSelectedItemId] = useState(null);
-    const [openDialog, setOpenDialog] = useState(false);
-    let newEntry = [];
+    const [joinedList, setJoinedList] = useState<NewEntry[]>([]);
+    const [joinedItineraryIds, setJoinedItineraryIds] = useState<String[]>([]);
+    const [joinedPeople, setJoinedPeople] = useState<(String|undefined)[]>([]);
+    const [selectedItemId, setSelectedItemId] = useState<String|null >(null);
+    const [openDialog, setOpenDialog] = useState<boolean>(false);
+    
 
     const user = useAuth();
 
@@ -34,25 +53,25 @@ export default function DisplayItineraries({ itineraries }) {
             const userEmail = user.email;
 
             console.log("useEffect called")
-            axios.get(`http://localhost:5000/user?userEmail=${userEmail}`)
+            axios.get<NewEntry[]>(`http://localhost:5000/user?userEmail=${userEmail}`)
                 .then((response) => {
-                    const tripIds = response.data.map(entry => entry.itineraryId);
+                    const tripIds = response.data.map(entry => entry.item.id);
                     setJoinedItineraryIds(tripIds);
                 })
                 .catch(error => console.error(error.message));
         }
     }, [user]);
-    const handleJoin = async (item) => {
+    const handleJoin = async (item:Item) => {
         if (user === null) {
             navigate("/login");
             return;
         }
         else {
             const itineraryId = item.id;
-            const userEmail = user.email;
+            const userEmail= user.email;
             const alreadyJoined = joinedItineraryIds.includes(item.id);
             if (!alreadyJoined) {
-                newEntry = { userEmail: userEmail, itineraryId: itineraryId, item };
+                const newEntry : NewEntry={ userEmail: userEmail, itineraryId: itineraryId ,item:item};
                 await axios.post(`http://localhost:5000/user`, newEntry);
                 setJoinedList(prev => [...prev, newEntry]);
                 setJoinedItineraryIds(prev => [...prev, itineraryId]);
@@ -65,15 +84,17 @@ export default function DisplayItineraries({ itineraries }) {
             }
         }
     }
-    const viewParticipants = async (itemId) => {
+    const viewParticipants = async (itemId:string) => {
         try {
-            const response = await axios.get(`http://localhost:5000/user?itineraryId=${itemId}`);
+            const response = await axios.get<Item[]>(`http://localhost:5000/user?itineraryId=${itemId}`);
             const userNames = response.data.map((entry) => entry.userEmail.split('@')[0]);
             setJoinedPeople(userNames);
             setSelectedItemId(itemId);
             setOpenDialog(true);
         } catch (error) {
+            if (error instanceof Error){
             console.log(error.message);
+            }
         }
     }
 

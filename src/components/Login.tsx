@@ -1,20 +1,20 @@
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { useState } from "react";
+import React, { useState } from "react";
 import { auth } from "../authentication/firebase";
 import { Link, useNavigate } from 'react-router-dom';
 import { TextField, Button, Paper, Stack, CircularProgress } from "@mui/material";
 import { toast } from "react-toastify";
 import { useAuthLoading } from "../authentication/useAuth";
-import './Login.css'; 
+import './Login.css';
 
 export default function Login() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [email, setEmail] = useState<string>("");
+    const [password, setPassword] = useState<string>("");
     const loading = useAuthLoading();
     const navigate = useNavigate();
-    const [loginLoading, setLoginLoading] = useState(false);
+    const [loginLoading, setLoginLoading] = useState<boolean>(false);
 
-    const handleLogin = async (e) => {
+    const handleLogin = async (e:React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         setLoginLoading(true);
@@ -39,6 +39,7 @@ export default function Login() {
                         <TextField label="Password" type="password" fullWidth required onChange={(e) => setPassword(e.target.value)} />
                         <Button type="submit" disabled={loginLoading} className="auth-button">
                             {loginLoading ? <CircularProgress size={24} /> : "Login"}
+                            
                         </Button>
                     </Stack>
                     <p>Don't have an account? <Link to="/signup">Signup</Link></p>

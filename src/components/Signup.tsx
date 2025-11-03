@@ -1,5 +1,5 @@
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
-import { useState } from "react";
+import React, { useState } from "react";
 import { auth } from "../authentication/firebase";
 import { Link, useNavigate } from 'react-router-dom';
 import { TextField, Button, Paper, Stack, CircularProgress } from "@mui/material";
@@ -7,14 +7,14 @@ import { toast } from "react-toastify";
 import './Signup.css';
 
 export default function Signup() {
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [confirmPassword, setConfirmPassword] = useState("");
-    const [signupLoading, setSignupLoading] = useState(false);
+    const [name, setName] = useState<string>("");
+    const [email, setEmail] = useState<string>("");
+    const [password, setPassword] = useState<string>("");
+    const [confirmPassword, setConfirmPassword] = useState<string>("");
+    const [signupLoading, setSignupLoading] = useState<boolean>(false);
     const navigate = useNavigate();
 
-    const isStrongPassword = (password) => {
+    const isStrongPassword = (password:string) => {
         return (
             password.length >= 8 &&
             /[A-Z]/.test(password) &&
@@ -24,7 +24,7 @@ export default function Signup() {
         );
     };
 
-    const handleSignup = async (e) => {
+    const handleSignup = async (e:React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         if (!isStrongPassword(password)) {
@@ -41,9 +41,14 @@ export default function Signup() {
 
         try {
             await createUserWithEmailAndPassword(auth, email, password);
+            if(auth.currentUser){
             await updateProfile(auth.currentUser, {
                 displayName: name
             });
+            await auth.currentUser?.reload();
+        }else{
+            console.error("No user is currently signedin")
+        }
 
             toast.success(`User ${name} registered successfully`);
             navigate("/", { replace: true });

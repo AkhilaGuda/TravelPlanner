@@ -8,18 +8,29 @@ import { differenceInDays } from 'date-fns';
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import './CreateItinerary.css';
 
+
+export interface Itinerary{
+    userEmail: string,
+    destination: string,
+    days : number,
+    dates : string [] | null,
+    description : string,
+    budget: number,
+    groupSize : number
+}
 export function CreateItinerary() {
-    const [destination, setDestination] = useState("");
-    const [days, setDays] = useState("");
-    const [dates, setDates] = useState(["", ""]);
-    const [description, setDescription] = useState("");
-    const [budget, setBudget] = useState("");
-    const [groupSize, setGroupSize] = useState("");
+    const [destination, setDestination] = useState<string>("");
+    const [days, setDays] = useState<string>("");
+    const [dates, setDates] = useState<[string,string]>(["", ""]);// tuple with exactly two strings
+    const [description, setDescription] = useState<string>("");
+    const [budget, setBudget] = useState<string>("");
+    const [groupSize, setGroupSize] = useState<string>("");
     const navigate = useNavigate();
-    const loading = useAuthLoading();
+    const {loading} = useAuthLoading()??{loading:true};
     const user = useAuth();
     const queryClient = useQueryClient();
-    const postItinerary = async (newItinerary) => {
+    
+    const postItinerary = async (newItinerary: Itinerary): Promise<Itinerary> => {
         const response = await axios.post('http://localhost:5000/itineraries', newItinerary);
         return response.data;
     }
@@ -43,13 +54,13 @@ export function CreateItinerary() {
         return <p>loading....</p>;
     }
 
-    const validateDates = (start, end, days) => {
+    const validateDates = (start:string, end:string, days:number) => {
         const diffDays = differenceInDays(end, start) + 1;
         if (diffDays !== days) return false;
         return true;
     }
 
-    const handleCreateItinerary = (e) => {
+    const handleCreateItinerary = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const daysNumber = parseInt(days, 10);
         if (daysNumber < 0 || daysNumber === 0) {
@@ -73,15 +84,19 @@ export function CreateItinerary() {
             toast.error("Group size can't be NEGATIVE");
             return;
         }
-        const newItinerary = {
-            userEmail: user?.email,
-            destination: destination.toLowerCase(),
-            days,
-            dates,
-            description,
-            budget,
-            groupSize
-        };
+        if (!user?.email){
+            toast.error("User email cannot be empty");
+            return ;
+        }
+         const newItinerary: Itinerary = {
+             userEmail: user.email,
+             destination: destination.toLowerCase(),
+             days: daysNumber,
+             dates,
+             description,
+             budget: cost,
+             groupSize: size,
+    };
         mutation.mutate(newItinerary);
 
     }

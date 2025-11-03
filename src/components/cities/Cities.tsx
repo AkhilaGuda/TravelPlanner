@@ -2,12 +2,15 @@ import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import './Cities.css';
-
+export interface city{
+    cityName:string;
+    image:string;
+}
 export default function Cities() {
     const navigate = useNavigate();
     const {
         data: cities = [],
-        isLoading, isError, error } = useQuery({
+        isLoading, isError, error } = useQuery< city[],Error>({
             queryKey: ["cities"],
             queryFn: async () => {
                 const response = await axios.get("http://localhost:5000/cities");
@@ -16,7 +19,7 @@ export default function Cities() {
             staleTime: 1000 * 60 * 5
         });
 
-    const handleCityClick = (cityName) => {
+    const handleCityClick = (cityName:string) => {
         navigate(`/itineraries/${cityName.toLowerCase()}`);
     };
 

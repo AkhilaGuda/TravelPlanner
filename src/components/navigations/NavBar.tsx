@@ -7,7 +7,7 @@ import {
     Button,
     IconButton,
     Tooltip,
-    CircularProgress
+    CircularProgress,
 } from "@mui/material";
 import {
     LightMode as LightModeIcon,
@@ -19,13 +19,13 @@ import {
 
 import { useAuth, useAuthLoading } from "../../authentication/useAuth";
 import { auth } from '../../authentication/firebase';
-import { ThemeContext } from "./ThemeContext";
-import './NavBar.css'; // Import your CSS
+import { useTheme } from "./ThemeContext";
+import './NavBar.css';
 
 const NavBar = () => {
-    const user = useAuth();
-    const loading = useAuthLoading();
-    const { theme, toggleTheme } = useContext(ThemeContext);
+    const {user} = useAuth()?? {user:null};
+    const {loading} = useAuthLoading() ?? {loading :true};
+    const { theme, toggleTheme } = useTheme();
 
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);

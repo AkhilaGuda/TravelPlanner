@@ -326,6 +326,19 @@
       "description": "biryani, hitech city, cyber gateway, temples",
       "budget": "3000",
       "groupSize": "3"
+    },
+    {
+      "id": "6eb4",
+      "userEmail": "test3@gmail.com",
+      "destination": "jaipur",
+      "days": 1,
+      "dates": [
+        "2025-11-03",
+        "2025-11-03"
+      ],
+      "description": "sdfg",
+      "budget": 12222,
+      "groupSize": 12
     }
   ],
   "user": [
@@ -484,6 +497,42 @@
         "description": "Heritage buildings, culture",
         "budget": "7000",
         "groupSize": "8"
+      }
+    },
+    {
+      "id": "ac9a",
+      "userEmail": "test3@gmail.com",
+      "itineraryId": "effb",
+      "item": {
+        "id": "effb",
+        "userEmail": "akhila@gmail.com",
+        "destination": "hyderabad",
+        "days": "3",
+        "dates": [
+          "2025-08-28",
+          "2025-08-30"
+        ],
+        "description": "restaurants, cafes",
+        "budget": "1500",
+        "groupSize": "2"
+      }
+    },
+    {
+      "id": "face",
+      "userEmail": "test3@gmail.com",
+      "itineraryId": "6eb4",
+      "item": {
+        "id": "6eb4",
+        "userEmail": "test3@gmail.com",
+        "destination": "jaipur",
+        "days": 1,
+        "dates": [
+          "2025-11-03",
+          "2025-11-03"
+        ],
+        "description": "sdfg",
+        "budget": 12222,
+        "groupSize": 12
       }
     }
   ]
